@@ -47,9 +47,14 @@ public class AbilityHandCommand implements ROS2Message<AbilityHandCommand>
 {
    public static final java.lang.String name = "ihmc_hands_ros2::msg::dds_::AbilityHandCommand_";
 
-   public static final byte POSITION_CONTROL = 0;
-   public static final byte VELOCITY_CONTROL = 1;
-   public static final byte GRIP_CONTROL = 2;
+   /**
+    * RIHS01 type description hash (REP-2011) of ihmc_hands_ros2/msg/AbilityHandCommand, computed from the definition above.
+    */
+   public static final java.lang.String typeHash = "RIHS01_e433b18e5a48a65cce28e0aeb31af6494530bc74d3db5ca52eb52eb57f879651";
+
+   public static final byte POSITION_CONTROL = (byte) 0;
+   public static final byte VELOCITY_CONTROL = (byte) 1;
+   public static final byte GRIP_CONTROL = (byte) 2;
    /**
       Specifies the control mode (ordinal of AbilityHandControlMode)
       Default = position control
@@ -64,18 +69,18 @@ public class AbilityHandCommand implements ROS2Message<AbilityHandCommand>
       Goal positions when using POSITION_CONTROL mode
    */
    private final float[] goal_positions_;
-   public static final byte OPEN_GRIP = 0;
-   public static final byte CLOSE_GRIP = 1;
-   public static final byte PINCH_GRIP = 2;
-   public static final byte FLAT_GRIP = 3;
-   public static final byte HOOK_GRIP = 4;
-   public static final byte RELAX_GRIP = 5;
-   public static final byte DOOR_LEVER_OPEN_GRIP = 6;
-   public static final byte DOOR_LEVER_CLOSE_GRIP = 7;
-   public static final byte DOOR_LEVER_CRUSH_GRIP = 8;
-   public static final byte KEY_OPEN_GRIP = 9;
-   public static final byte KEY_CLOSE_GRIP = 10;
-   public static final byte HANDLE_GRIP = 11;
+   public static final byte OPEN_GRIP = (byte) 0;
+   public static final byte CLOSE_GRIP = (byte) 1;
+   public static final byte PINCH_GRIP = (byte) 2;
+   public static final byte FLAT_GRIP = (byte) 3;
+   public static final byte HOOK_GRIP = (byte) 4;
+   public static final byte RELAX_GRIP = (byte) 5;
+   public static final byte DOOR_LEVER_OPEN_GRIP = (byte) 6;
+   public static final byte DOOR_LEVER_CLOSE_GRIP = (byte) 7;
+   public static final byte DOOR_LEVER_CRUSH_GRIP = (byte) 8;
+   public static final byte KEY_OPEN_GRIP = (byte) 9;
+   public static final byte KEY_CLOSE_GRIP = (byte) 10;
+   public static final byte HANDLE_GRIP = (byte) 11;
    /**
       Grip to execute in GRIP_CONTROL mode
    */
@@ -86,7 +91,6 @@ public class AbilityHandCommand implements ROS2Message<AbilityHandCommand>
       control_mode_ = (byte) 0;
       goal_velocities_ = new float[6];
       goal_positions_ = new float[6];
-
    }
 
    public AbilityHandCommand(AbilityHandCommand from)
@@ -100,10 +104,10 @@ public class AbilityHandCommand implements ROS2Message<AbilityHandCommand>
    {
       int initialAlignment = currentAlignment;
 
-      currentAlignment += 1 + CDRBuffer.alignment(currentAlignment, 1); // control_mode_
-      currentAlignment += (6 * 4) + CDRBuffer.alignment(currentAlignment, (6 * 4)); // goal_velocities_
-      currentAlignment += (6 * 4) + CDRBuffer.alignment(currentAlignment, (6 * 4)); // goal_positions_
-      currentAlignment += 1 + CDRBuffer.alignment(currentAlignment, 1); // grip_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 1) + 1; // control_mode_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 4) + (6 * 4); // goal_velocities_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 4) + (6 * 4); // goal_positions_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 1) + 1; // grip_
 
       return currentAlignment - initialAlignment;
    }
@@ -112,48 +116,32 @@ public class AbilityHandCommand implements ROS2Message<AbilityHandCommand>
    public void serialize(CDRBuffer buffer)
    {
       buffer.writeByte(control_mode_);
-      for (int i = 0; i < goal_velocities_.length; ++i)
-      {
-         buffer.writeFloat(goal_velocities_[i]);
-      }
-      for (int i = 0; i < goal_positions_.length; ++i)
-      {
-         buffer.writeFloat(goal_positions_[i]);
-      }
+      buffer.writeFloatArray(goal_velocities_);
+      buffer.writeFloatArray(goal_positions_);
       buffer.writeByte(grip_);
-
    }
 
    @Override
    public void deserialize(CDRBuffer buffer)
    {
       control_mode_ = buffer.readByte();
-      for (int i = 0; i < goal_velocities_.length; ++i)
-      {
-         goal_velocities_[i] = buffer.readFloat();
-      }
-      for (int i = 0; i < goal_positions_.length; ++i)
-      {
-         goal_positions_[i] = buffer.readFloat();
-      }
+      buffer.readFloatArray(goal_velocities_);
+      buffer.readFloatArray(goal_positions_);
       grip_ = buffer.readByte();
-
    }
 
    @Override
    public void set(AbilityHandCommand from)
    {
-      control_mode_ = from.control_mode_;
-      for (int i = 0; i < goal_velocities_.length; ++i)
+      if (from == this)
       {
-         goal_velocities_[i] = from.goal_velocities_[i];
+         return;
       }
-      for (int i = 0; i < goal_positions_.length; ++i)
-      {
-         goal_positions_[i] = from.goal_positions_[i];
-      }
-      grip_ = from.grip_;
 
+      control_mode_ = from.control_mode_;
+      System.arraycopy(from.goal_velocities_, 0, goal_velocities_, 0, goal_velocities_.length);
+      System.arraycopy(from.goal_positions_, 0, goal_positions_, 0, goal_positions_.length);
+      grip_ = from.grip_;
    }
 
    public byte getControlMode()
@@ -185,7 +173,6 @@ public class AbilityHandCommand implements ROS2Message<AbilityHandCommand>
    {
       this.grip_ = grip_;
    }
-
 
    @Override
    public java.lang.String toString()
@@ -231,7 +218,7 @@ public class AbilityHandCommand implements ROS2Message<AbilityHandCommand>
       builder.append("grip_=");
       builder.append(grip_);
 
-      builder.append("}");
+      builder.append('}');
       return builder.toString();
    }
 }

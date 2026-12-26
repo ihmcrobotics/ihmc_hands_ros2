@@ -41,9 +41,14 @@ public class EZGripperCommand implements ROS2Message<EZGripperCommand>
 {
    public static final java.lang.String name = "ihmc_hands_ros2::msg::dds_::EZGripperCommand_";
 
-   public static final byte POSITION_CONTROL = 0;
-   public static final byte CALIBRATION = 1;
-   public static final byte ERROR_RESET = 2;
+   /**
+    * RIHS01 type description hash (REP-2011) of ihmc_hands_ros2/msg/EZGripperCommand, computed from the definition above.
+    */
+   public static final java.lang.String typeHash = "RIHS01_d0ea300fd2a79b0e12c263bb2073189721a4a9dbf39f72ebf355fd6d7c4811f9";
+
+   public static final byte POSITION_CONTROL = (byte) 0;
+   public static final byte CALIBRATION = (byte) 1;
+   public static final byte ERROR_RESET = (byte) 2;
    /**
       Specifies the desired operation mode.
    */
@@ -75,8 +80,6 @@ public class EZGripperCommand implements ROS2Message<EZGripperCommand>
    {
       operation_mode_ = (byte) 255;
       temperature_limit_ = (byte) 75;
-      torque_on_ = (boolean) false;
-
    }
 
    public EZGripperCommand(EZGripperCommand from)
@@ -90,11 +93,11 @@ public class EZGripperCommand implements ROS2Message<EZGripperCommand>
    {
       int initialAlignment = currentAlignment;
 
-      currentAlignment += 1 + CDRBuffer.alignment(currentAlignment, 1); // operation_mode_
-      currentAlignment += 1 + CDRBuffer.alignment(currentAlignment, 1); // temperature_limit_
-      currentAlignment += 4 + CDRBuffer.alignment(currentAlignment, 4); // goal_position_
-      currentAlignment += 4 + CDRBuffer.alignment(currentAlignment, 4); // max_effort_
-      currentAlignment += 1 + CDRBuffer.alignment(currentAlignment, 1); // torque_on_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 1) + 1; // operation_mode_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 1) + 1; // temperature_limit_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 4) + 4; // goal_position_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 4) + 4; // max_effort_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 1) + 1; // torque_on_
 
       return currentAlignment - initialAlignment;
    }
@@ -107,7 +110,6 @@ public class EZGripperCommand implements ROS2Message<EZGripperCommand>
       buffer.writeFloat(goal_position_);
       buffer.writeFloat(max_effort_);
       buffer.writeBoolean(torque_on_);
-
    }
 
    @Override
@@ -118,18 +120,21 @@ public class EZGripperCommand implements ROS2Message<EZGripperCommand>
       goal_position_ = buffer.readFloat();
       max_effort_ = buffer.readFloat();
       torque_on_ = buffer.readBoolean();
-
    }
 
    @Override
    public void set(EZGripperCommand from)
    {
+      if (from == this)
+      {
+         return;
+      }
+
       operation_mode_ = from.operation_mode_;
       temperature_limit_ = from.temperature_limit_;
       goal_position_ = from.goal_position_;
       max_effort_ = from.max_effort_;
       torque_on_ = from.torque_on_;
-
    }
 
    public byte getOperationMode()
@@ -182,7 +187,6 @@ public class EZGripperCommand implements ROS2Message<EZGripperCommand>
       this.torque_on_ = torque_on_;
    }
 
-
    @Override
    public java.lang.String toString()
    {
@@ -205,7 +209,7 @@ public class EZGripperCommand implements ROS2Message<EZGripperCommand>
       builder.append("torque_on_=");
       builder.append(torque_on_);
 
-      builder.append("}");
+      builder.append('}');
       return builder.toString();
    }
 }

@@ -46,10 +46,15 @@ public class EZGripperState implements ROS2Message<EZGripperState>
 {
    public static final java.lang.String name = "ihmc_hands_ros2::msg::dds_::EZGripperState_";
 
-   public static final byte POSITION_CONTROL = 0;
-   public static final byte CALIBRATION = 1;
-   public static final byte ERROR_RESET = 2;
-   public static final byte COOLDOWN = 3;
+   /**
+    * RIHS01 type description hash (REP-2011) of ihmc_hands_ros2/msg/EZGripperState, computed from the definition above.
+    */
+   public static final java.lang.String typeHash = "RIHS01_2d6388f730dd431023e0683af9d97e0339af2705e5612a2c8c6f0875187ac1ff";
+
+   public static final byte POSITION_CONTROL = (byte) 0;
+   public static final byte CALIBRATION = (byte) 1;
+   public static final byte ERROR_RESET = (byte) 2;
+   public static final byte COOLDOWN = (byte) 3;
    /**
       Specifies the current operation mode.
    */
@@ -86,8 +91,6 @@ public class EZGripperState implements ROS2Message<EZGripperState>
    public EZGripperState()
    {
       operation_mode_ = (byte) 255;
-      is_calibrated_ = (boolean) false;
-
    }
 
    public EZGripperState(EZGripperState from)
@@ -101,13 +104,13 @@ public class EZGripperState implements ROS2Message<EZGripperState>
    {
       int initialAlignment = currentAlignment;
 
-      currentAlignment += 1 + CDRBuffer.alignment(currentAlignment, 1); // operation_mode_
-      currentAlignment += 1 + CDRBuffer.alignment(currentAlignment, 1); // temperature_
-      currentAlignment += 4 + CDRBuffer.alignment(currentAlignment, 4); // current_position_
-      currentAlignment += 4 + CDRBuffer.alignment(currentAlignment, 4); // current_effort_
-      currentAlignment += 1 + CDRBuffer.alignment(currentAlignment, 1); // error_code_
-      currentAlignment += 4 + CDRBuffer.alignment(currentAlignment, 4); // realtime_tick_
-      currentAlignment += 1 + CDRBuffer.alignment(currentAlignment, 1); // is_calibrated_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 1) + 1; // operation_mode_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 1) + 1; // temperature_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 4) + 4; // current_position_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 4) + 4; // current_effort_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 1) + 1; // error_code_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 4) + 4; // realtime_tick_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 1) + 1; // is_calibrated_
 
       return currentAlignment - initialAlignment;
    }
@@ -122,7 +125,6 @@ public class EZGripperState implements ROS2Message<EZGripperState>
       buffer.writeByte(error_code_);
       buffer.writeInt(realtime_tick_);
       buffer.writeBoolean(is_calibrated_);
-
    }
 
    @Override
@@ -135,12 +137,16 @@ public class EZGripperState implements ROS2Message<EZGripperState>
       error_code_ = buffer.readByte();
       realtime_tick_ = buffer.readInt();
       is_calibrated_ = buffer.readBoolean();
-
    }
 
    @Override
    public void set(EZGripperState from)
    {
+      if (from == this)
+      {
+         return;
+      }
+
       operation_mode_ = from.operation_mode_;
       temperature_ = from.temperature_;
       current_position_ = from.current_position_;
@@ -148,7 +154,6 @@ public class EZGripperState implements ROS2Message<EZGripperState>
       error_code_ = from.error_code_;
       realtime_tick_ = from.realtime_tick_;
       is_calibrated_ = from.is_calibrated_;
-
    }
 
    public byte getOperationMode()
@@ -221,7 +226,6 @@ public class EZGripperState implements ROS2Message<EZGripperState>
       this.is_calibrated_ = is_calibrated_;
    }
 
-
    @Override
    public java.lang.String toString()
    {
@@ -250,7 +254,7 @@ public class EZGripperState implements ROS2Message<EZGripperState>
       builder.append("is_calibrated_=");
       builder.append(is_calibrated_);
 
-      builder.append("}");
+      builder.append('}');
       return builder.toString();
    }
 }

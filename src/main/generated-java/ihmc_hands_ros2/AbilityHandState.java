@@ -38,6 +38,11 @@ public class AbilityHandState implements ROS2Message<AbilityHandState>
    public static final java.lang.String name = "ihmc_hands_ros2::msg::dds_::AbilityHandState_";
 
    /**
+    * RIHS01 type description hash (REP-2011) of ihmc_hands_ros2/msg/AbilityHandState, computed from the definition above.
+    */
+   public static final java.lang.String typeHash = "RIHS01_a1f49b7868f944e40df286fe213e3a11f6bcf9b5ec48bcc43194e9ecda8f974b";
+
+   /**
       The actuator positions in degrees
    */
    private final float[] actuator_positions_;
@@ -74,7 +79,6 @@ public class AbilityHandState implements ROS2Message<AbilityHandState>
       touch_sensor_readings_ = new float[30];
       goal_positions_ = new float[6];
       goal_velocities_ = new float[6];
-
    }
 
    public AbilityHandState(AbilityHandState from)
@@ -88,13 +92,13 @@ public class AbilityHandState implements ROS2Message<AbilityHandState>
    {
       int initialAlignment = currentAlignment;
 
-      currentAlignment += (6 * 4) + CDRBuffer.alignment(currentAlignment, (6 * 4)); // actuator_positions_
-      currentAlignment += (6 * 4) + CDRBuffer.alignment(currentAlignment, (6 * 4)); // actuator_velocities_
-      currentAlignment += (6 * 4) + CDRBuffer.alignment(currentAlignment, (6 * 4)); // actuator_currents_
-      currentAlignment += (30 * 4) + CDRBuffer.alignment(currentAlignment, (30 * 4)); // touch_sensor_readings_
-      currentAlignment += 4 + CDRBuffer.alignment(currentAlignment, 4); // grip_stage_
-      currentAlignment += (6 * 4) + CDRBuffer.alignment(currentAlignment, (6 * 4)); // goal_positions_
-      currentAlignment += (6 * 4) + CDRBuffer.alignment(currentAlignment, (6 * 4)); // goal_velocities_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 4) + (6 * 4); // actuator_positions_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 4) + (6 * 4); // actuator_velocities_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 4) + (6 * 4); // actuator_currents_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 4) + (30 * 4); // touch_sensor_readings_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 4) + 4; // grip_stage_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 4) + (6 * 4); // goal_positions_
+      currentAlignment += CDRBuffer.alignment(currentAlignment, 4) + (6 * 4); // goal_velocities_
 
       return currentAlignment - initialAlignment;
    }
@@ -102,94 +106,42 @@ public class AbilityHandState implements ROS2Message<AbilityHandState>
    @Override
    public void serialize(CDRBuffer buffer)
    {
-      for (int i = 0; i < actuator_positions_.length; ++i)
-      {
-         buffer.writeFloat(actuator_positions_[i]);
-      }
-      for (int i = 0; i < actuator_velocities_.length; ++i)
-      {
-         buffer.writeFloat(actuator_velocities_[i]);
-      }
-      for (int i = 0; i < actuator_currents_.length; ++i)
-      {
-         buffer.writeFloat(actuator_currents_[i]);
-      }
-      for (int i = 0; i < touch_sensor_readings_.length; ++i)
-      {
-         buffer.writeFloat(touch_sensor_readings_[i]);
-      }
+      buffer.writeFloatArray(actuator_positions_);
+      buffer.writeFloatArray(actuator_velocities_);
+      buffer.writeFloatArray(actuator_currents_);
+      buffer.writeFloatArray(touch_sensor_readings_);
       buffer.writeInt(grip_stage_);
-      for (int i = 0; i < goal_positions_.length; ++i)
-      {
-         buffer.writeFloat(goal_positions_[i]);
-      }
-      for (int i = 0; i < goal_velocities_.length; ++i)
-      {
-         buffer.writeFloat(goal_velocities_[i]);
-      }
-
+      buffer.writeFloatArray(goal_positions_);
+      buffer.writeFloatArray(goal_velocities_);
    }
 
    @Override
    public void deserialize(CDRBuffer buffer)
    {
-      for (int i = 0; i < actuator_positions_.length; ++i)
-      {
-         actuator_positions_[i] = buffer.readFloat();
-      }
-      for (int i = 0; i < actuator_velocities_.length; ++i)
-      {
-         actuator_velocities_[i] = buffer.readFloat();
-      }
-      for (int i = 0; i < actuator_currents_.length; ++i)
-      {
-         actuator_currents_[i] = buffer.readFloat();
-      }
-      for (int i = 0; i < touch_sensor_readings_.length; ++i)
-      {
-         touch_sensor_readings_[i] = buffer.readFloat();
-      }
+      buffer.readFloatArray(actuator_positions_);
+      buffer.readFloatArray(actuator_velocities_);
+      buffer.readFloatArray(actuator_currents_);
+      buffer.readFloatArray(touch_sensor_readings_);
       grip_stage_ = buffer.readInt();
-      for (int i = 0; i < goal_positions_.length; ++i)
-      {
-         goal_positions_[i] = buffer.readFloat();
-      }
-      for (int i = 0; i < goal_velocities_.length; ++i)
-      {
-         goal_velocities_[i] = buffer.readFloat();
-      }
-
+      buffer.readFloatArray(goal_positions_);
+      buffer.readFloatArray(goal_velocities_);
    }
 
    @Override
    public void set(AbilityHandState from)
    {
-      for (int i = 0; i < actuator_positions_.length; ++i)
+      if (from == this)
       {
-         actuator_positions_[i] = from.actuator_positions_[i];
-      }
-      for (int i = 0; i < actuator_velocities_.length; ++i)
-      {
-         actuator_velocities_[i] = from.actuator_velocities_[i];
-      }
-      for (int i = 0; i < actuator_currents_.length; ++i)
-      {
-         actuator_currents_[i] = from.actuator_currents_[i];
-      }
-      for (int i = 0; i < touch_sensor_readings_.length; ++i)
-      {
-         touch_sensor_readings_[i] = from.touch_sensor_readings_[i];
-      }
-      grip_stage_ = from.grip_stage_;
-      for (int i = 0; i < goal_positions_.length; ++i)
-      {
-         goal_positions_[i] = from.goal_positions_[i];
-      }
-      for (int i = 0; i < goal_velocities_.length; ++i)
-      {
-         goal_velocities_[i] = from.goal_velocities_[i];
+         return;
       }
 
+      System.arraycopy(from.actuator_positions_, 0, actuator_positions_, 0, actuator_positions_.length);
+      System.arraycopy(from.actuator_velocities_, 0, actuator_velocities_, 0, actuator_velocities_.length);
+      System.arraycopy(from.actuator_currents_, 0, actuator_currents_, 0, actuator_currents_.length);
+      System.arraycopy(from.touch_sensor_readings_, 0, touch_sensor_readings_, 0, touch_sensor_readings_.length);
+      grip_stage_ = from.grip_stage_;
+      System.arraycopy(from.goal_positions_, 0, goal_positions_, 0, goal_positions_.length);
+      System.arraycopy(from.goal_velocities_, 0, goal_velocities_, 0, goal_velocities_.length);
    }
 
    public float[] getActuatorPositions()
@@ -232,7 +184,6 @@ public class AbilityHandState implements ROS2Message<AbilityHandState>
       return goal_velocities_;
    }
 
-
    @Override
    public java.lang.String toString()
    {
@@ -253,7 +204,7 @@ public class AbilityHandState implements ROS2Message<AbilityHandState>
       builder.append("goal_velocities_=");
       builder.append(java.util.Arrays.toString(goal_velocities_));
 
-      builder.append("}");
+      builder.append('}');
       return builder.toString();
    }
 }

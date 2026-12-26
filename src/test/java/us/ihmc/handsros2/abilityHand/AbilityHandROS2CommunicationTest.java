@@ -69,6 +69,8 @@ public class AbilityHandROS2CommunicationTest
 
       assertFalse(received.get());
 
+      assertTrue(subscription.waitForPublisher(5000));
+      assertTrue(publisher.waitForSubscription(5000));
       LockSupport.parkNanos((long) 1E8);
 
       publisher.publish(command);
@@ -202,6 +204,8 @@ public class AbilityHandROS2CommunicationTest
       });
 
       AbilityHandROS2HardwareCommunication communication = new AbilityHandROS2HardwareCommunication("test_hardware_comm", domainId, () -> 0);
+      assertTrue(statePublisher.waitForSubscription(5000));
+      assertTrue(subscription.waitForPublisher(5000));
       LockSupport.parkNanos((long) 1E8);
 
       statePublisher.publish(state);

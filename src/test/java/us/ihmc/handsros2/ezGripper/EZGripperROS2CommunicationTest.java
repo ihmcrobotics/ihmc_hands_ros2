@@ -73,6 +73,8 @@ public class EZGripperROS2CommunicationTest
       assertFalse(received.get());
 
       controllerCommunication.start();
+      assertTrue(subscription.waitForPublisher(5000));
+      assertTrue(publisher.waitForSubscription(5000));
       LockSupport.parkNanos((long) 1E8);
 
       publisher.publish(command);
@@ -139,6 +141,8 @@ public class EZGripperROS2CommunicationTest
 
       EZGripperROS2HardwareCommunication communication = new EZGripperROS2HardwareCommunication("test_hardware_comm", domainId, () -> 0);
       communication.start();
+      assertTrue(statePublisher.waitForSubscription(5000));
+      assertTrue(subscription.waitForPublisher(5000));
       LockSupport.parkNanos((long) 1E8);
 
       statePublisher.publish(state);
